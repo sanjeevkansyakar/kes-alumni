@@ -2,40 +2,34 @@
 
 import { Card } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { Users, BookOpen, Users2, Bell } from "lucide-react";
 
 interface Feature {
-  icon: React.ReactNode;
+  label: string;
   title: string;
   description: string;
-  link: string;
 }
 
 const features: Feature[] = [
   {
-    icon: <Users className="w-8 h-8 text-blue-600" />,
-    title: "Connect",
+    label: "90+",
+    title: "Years of Excellence",
     description:
-      "Find and reconnect with alumni across industries and continents.",
-    link: "Expand Network →",
+      "Educational legacy",
   },
   {
-    icon: <BookOpen className="w-8 h-8 text-blue-600" />,
-    title: "Grow",
-    description: "Access mentoring, resources and career support.",
-    link: "Explore Opportunities →",
+    label: "2,20,000+",
+    title: "Alumni Worldwide",
+    description: "Global network",
   },
   {
-    icon: <Users2 className="w-8 h-8 text-blue-600" />,
-    title: "Give Back",
-    description: "Mentor support and contribute to the next generation.",
-    link: "Start Mentoring →",
+    label: "22,000+",
+    title: "Current Students",
+    description: "Active learners",
   },
   {
-    icon: <Bell className="w-8 h-8 text-blue-600" />,
-    title: "Stay Updated",
-    description: "Get the latest news, events, and milestones from KES.",
-    link: "View News →",
+    label: '10',
+    title: "Educational Institutions",
+    description: "Educational centers",
   },
 ];
 
@@ -72,22 +66,16 @@ export function FeaturesSection() {
         >
           {features.map((feature, index) => (
             <motion.div key={index} variants={itemVariants}>
-              <Card className="bg-white border border-gray-200 p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 h-full">
-                <div className="mb-4 p-3 bg-blue-50 rounded-lg w-fit">
-                  {feature.icon}
+              <Card className="bg-white border border-gray-200 p-6 sm:p-8 rounded-2xl text-center shadow-lg hover:shadow-xl transition-shadow duration-300 h-full">
+                <div className="p-3 font-bold text-4xl text-blue-600">
+                  {feature.label}
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3">
                   {feature.title}
                 </h3>
-                <p className="text-sm sm:text-base text-gray-600 mb-4 leading-relaxed">
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                   {feature.description}
                 </p>
-                <a
-                  href="#"
-                  className="inline-flex text-blue-600 hover:text-blue-700 font-semibold text-sm transition-colors"
-                >
-                  {feature.link}
-                </a>
               </Card>
             </motion.div>
           ))}
