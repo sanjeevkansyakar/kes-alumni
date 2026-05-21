@@ -69,7 +69,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/40 bg-white/[0.82] shadow-[0_10px_40px_rgba(15,23,42,0.06)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/40 bg-white/82 shadow-[0_10px_40px_rgba(15,23,42,0.06)] backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-18 items-center justify-between sm:h-20">
           <Link href="/" className="group shrink-0">
@@ -145,7 +145,7 @@ export function Header() {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white/[0.96] pb-4 pt-3 backdrop-blur-xl">
+          <div className="lg:hidden border-t border-slate-200 bg-white/96 pb-4 pt-3 backdrop-blur-xl">
             <div className="space-y-1">
               {navItems.map((item) => (
                 <div key={item.label}>

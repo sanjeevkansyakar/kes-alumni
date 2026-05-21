@@ -85,7 +85,7 @@ export function HeroSection() {
               variants={itemVariants}
               className="flex flex-col gap-4 sm:flex-row"
             >
-              <Button className="h-[52px] rounded-full bg-[#0B2D5B] px-8 text-base font-bold text-white shadow-[0_18px_36px_rgba(11,45,91,0.25)] hover:bg-[#0B4EA2]">
+              <Button className="h-13 rounded-full bg-[#0B2D5B] px-8 text-base font-bold text-white shadow-[0_18px_36px_rgba(11,45,91,0.25)] hover:bg-[#0B4EA2]">
                 Join the Network
                 <HugeiconsIcon
                   icon={ArrowRight02Icon}
@@ -94,7 +94,7 @@ export function HeroSection() {
               </Button>
               <Button
                 variant="outline"
-                className="h-[52px] rounded-full border-2 border-[#0B2D5B] bg-white/70 px-8 text-base font-bold text-[#0B2D5B] hover:bg-white"
+                className="h-13 rounded-full border-2 border-[#0B2D5B] bg-white/70 px-8 text-base font-bold text-[#0B2D5B] hover:bg-white"
               >
                 Learn More
               </Button>
@@ -125,14 +125,14 @@ export function HeroSection() {
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, ease: "easeOut" }}
             viewport={{ once: true, amount: 0.25 }}
-            className="relative min-h-[520px]"
+            className="relative min-h-130"
           >
             <div className="absolute inset-0 rounded-[2.5rem] bg-[#0B2D5B] shadow-[0_35px_90px_rgba(11,45,91,0.26)] lg:rotate-2" />
             <div
               className="absolute inset-3 overflow-hidden rounded-[2rem] bg-cover bg-center shadow-2xl"
               style={{ backgroundImage: "url('/assets/hero-image.png')" }}
             >
-              <div className="absolute inset-0 bg-linear-to-t from-[#071D3A]/[0.82] via-[#071D3A]/[0.24] to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-[#071D3A]/82 via-[#071D3A]/24 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
                 <div className="max-w-sm rounded-3xl border border-white/20 bg-white/[0.14] p-5 text-white shadow-2xl backdrop-blur-md">
                   <div className="mt-3 grid grid-cols-3 gap-3">
@@ -143,7 +143,7 @@ export function HeroSection() {
                     ].map((item) => (
                       <div
                         key={item.label}
-                        className="rounded-2xl bg-white/[0.12] p-3 text-center"
+                        className="rounded-2xl bg-white/12 p-3 text-center"
                       >
                         <HugeiconsIcon
                           icon={item.icon}

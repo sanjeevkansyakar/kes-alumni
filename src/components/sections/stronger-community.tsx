@@ -61,7 +61,7 @@ export default function StrongerCommunity() {
           {services.map((service, idx) => (
             <div
               key={idx}
-              className="group rounded-3xl border border-white bg-white/[0.82] p-6 shadow-[0_18px_55px_rgba(15,23,42,0.06)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(11,45,91,0.12)] sm:p-7"
+              className="group rounded-3xl border border-white bg-white/82 p-6 shadow-[0_18px_55px_rgba(15,23,42,0.06)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(11,45,91,0.12)] sm:p-7"
             >
               <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF5FF] text-[#0B4EA2] ring-1 ring-blue-100 transition-all duration-300 group-hover:bg-[#0B2D5B] group-hover:text-white">
                 <HugeiconsIcon icon={service.icon} size={28} strokeWidth={2} />

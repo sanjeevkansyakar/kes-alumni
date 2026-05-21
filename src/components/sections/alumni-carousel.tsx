@@ -201,7 +201,7 @@ export default function AlumniCarousel() {
           ))}
         </div>
 
-        <div className="mt-8 flex items-center justify-center gap-[7px]">
+        <div className="mt-8 flex items-center justify-center gap-1.75">
           {Array.from({ length: TOTAL_SLIDES }).map((_, i) => (
             <button
               key={i}
