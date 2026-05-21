@@ -96,7 +96,7 @@ export function NewsSection() {
             >
               {newsItems.map((item, index) => (
                 <motion.div key={index} variants={itemVariants}>
-                  <div className="group cursor-pointer rounded-3xl border border-white bg-white/[0.88] p-6 shadow-[0_16px_45px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_65px_rgba(11,45,91,0.10)]">
+                  <div className="group cursor-pointer rounded-3xl border border-white bg-white/88 p-6 shadow-[0_16px_45px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_65px_rgba(11,45,91,0.10)]">
                     <div className="flex items-start gap-5">
                       <div className="flex min-w-fit flex-col pt-1">
                         <span className="text-3xl font-black leading-none tracking-tight text-[#0B2D5B]">
@@ -175,7 +175,7 @@ export function NewsSection() {
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
 
-                  <div className="absolute inset-0 bg-linear-to-t from-[#071D3A]/[0.35] to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-60" />
+                  <div className="absolute inset-0 bg-linear-to-t from-[#071D3A]/35 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-60" />
                 </motion.div>
               ))}
             </motion.div>

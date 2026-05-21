@@ -74,7 +74,7 @@ export function Header() {
         <div className="flex h-18 items-center justify-between sm:h-20">
           <Link href="/" className="group shrink-0">
             <div className="flex items-center">
-              <div className="relative h-20 w-20 sm:h-24 sm:w-24 lg:h-28 lg:w-28">
+              <div className="relative h-26 w-26 sm:h-40 sm:w-40 lg:h-40 lg:w-40">
                 <Image
                   src="/assets/kes-logo.jpg"
                   alt="KES Alumni Logo"

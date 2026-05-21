@@ -13,7 +13,7 @@ interface Alumni {
 const alumniData: Alumni[] = [
   {
     id: 1,
-    name: "Mitali Purohit",
+    name: "Adv. Pranav Parikh",
     institution: "Sardar Vallabhbhai Patel Vividhlakshi Vidyalaya (SVP)",
     batch: "2021",
     image:
@@ -21,7 +21,7 @@ const alumniData: Alumni[] = [
   },
   {
     id: 2,
-    name: "Dhruvita Dave",
+    name: "Mitali Purohit",
     institution:
       "B. K. Shroff College of Arts & M. H. Shroff College of Commerce",
     batch: "2021",
@@ -30,7 +30,7 @@ const alumniData: Alumni[] = [
   },
   {
     id: 3,
-    name: "Gauri Sansare",
+    name: "Dhruvita Dave",
     institution: "KES Shri Jayantilal H Patel Law College",
     batch: "2016-2021 (B.L.S. LL.B)",
     image:
@@ -201,7 +201,7 @@ export default function AlumniCarousel() {
           ))}
         </div>
 
-        <div className="mt-8 flex items-center justify-center gap-[7px]">
+        <div className="mt-8 flex items-center justify-center gap-1.75">
           {Array.from({ length: TOTAL_SLIDES }).map((_, i) => (
             <button
               key={i}

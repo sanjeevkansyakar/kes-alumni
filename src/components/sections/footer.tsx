@@ -37,7 +37,7 @@ export function Footer() {
           {/* Left */}
           <div>
             <div className="mb-6 flex items-center gap-4">
-              <div className="relative h-16 w-16 overflow-hidden rounded-2xl bg-white/5">
+              <div className="relative h-16 w-16 overflow-hidden">
                 <Image
                   src="/assets/kes-logo.jpg"
                   alt="KES Alumni"
@@ -150,23 +150,27 @@ export function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="flex flex-col items-center justify-between gap-6 py-8 lg:flex-row">
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-            {policyLinks.map((link) => (
-              <a
-                key={link}
-                href="#"
-                className="text-sm font-medium text-white/50 transition-colors hover:text-white"
-              >
-                {link}
-              </a>
-            ))}
-          </div>
+        <div className="border-t border-white/10 py-8">
+          <div className="flex flex-col items-center gap-6">
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+              {policyLinks.map((link) => (
+                <a
+                  key={link}
+                  href="#"
+                  className="text-sm font-semibold text-white/60 transition-colors hover:text-white"
+                >
+                  {link}
+                </a>
+              ))}
+            </div>
 
-          <p className="text-center text-sm text-white/38 lg:text-right">
-            KES Alumni © 2026 The Kandivli Education Society. All rights
-            reserved.
-          </p>
+            <div className="h-px w-full bg-white/10" />
+
+            <p className="text-center text-sm leading-7 text-white/38">
+              KES Alumni © 2026 The Kandivli Education Society. All rights
+              reserved.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

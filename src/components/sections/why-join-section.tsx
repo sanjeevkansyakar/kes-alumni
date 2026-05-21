@@ -87,7 +87,7 @@ export function WhyJoinSection() {
                     {reasons.map((reason, index) => (
                         <motion.div key={index} variants={itemVariants}>
                             <Card className="group h-full rounded-3xl border border-slate-200/70 bg-linear-to-br from-white to-[#F8FAFC] p-6 shadow-[0_16px_45px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-[0_26px_65px_rgba(11,45,91,0.13)] sm:p-8">
-                                <div className="mb-6 flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-[#EEF5FF] text-[#0B4EA2] ring-1 ring-blue-100 transition-colors group-hover:bg-[#0B2D5B] group-hover:text-white">
+                                <div className="mb-6 flex h-13 w-13 items-center justify-center rounded-2xl bg-[#EEF5FF] text-[#0B4EA2] ring-1 ring-blue-100 transition-colors group-hover:bg-[#0B2D5B] group-hover:text-white">
                                     {reason.icon}
                                 </div>
                                 <h3 className="mb-3 text-xl font-black text-[#071D3A]">

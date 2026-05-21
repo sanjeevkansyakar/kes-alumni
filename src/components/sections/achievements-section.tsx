@@ -98,7 +98,7 @@ export function AchievementsSection() {
         >
           {achievements.map((achievement, index) => (
             <motion.div key={index} variants={itemVariants}>
-              <Card className="group relative h-full overflow-hidden rounded-3xl border border-white bg-white/[0.86] p-6 shadow-[0_18px_60px_rgba(15,23,42,0.08)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_80px_rgba(11,45,91,0.14)] sm:p-7">
+              <Card className="group relative h-full overflow-hidden rounded-3xl border border-white bg-white/86 p-6 shadow-[0_18px_60px_rgba(15,23,42,0.08)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_80px_rgba(11,45,91,0.14)] sm:p-7">
                 <div className="absolute inset-x-6 top-0 h-px bg-linear-to-r from-transparent via-[#F8C65A] to-transparent" />
                 <div className="relative z-10 flex h-full flex-col">
                   <div className="mb-6 flex items-center justify-between">

@@ -88,7 +88,7 @@ export function HeroSection() {
               variants={itemVariants}
               className="flex flex-col gap-4 sm:flex-row"
             >
-              <Button className="h-[52px] rounded-full bg-[#7d100b] px-8 text-base font-bold text-white shadow-[0_18px_36px_rgba(11,45,91,0.25)] hover:bg-[#a20b0b]">
+              <Button className="h-13 rounded-full bg-[#7d100b] px-8 text-base font-bold text-white shadow-[0_18px_36px_rgba(11,45,91,0.25)] hover:bg-[#a20b0b]">
                 Join the Network
                 <HugeiconsIcon
                   icon={ArrowRight02Icon}
@@ -97,7 +97,7 @@ export function HeroSection() {
               </Button>
               <Button
                 variant="outline"
-                className="h-[52px] rounded-full border-2 border-[#7d100b] bg-white/70 px-8 text-base font-bold text-[#7d100b] hover:bg-white"
+                className="h-13 rounded-full border-2 border-[#7d100b] bg-white/70 px-8 text-base font-bold text-[#7d100b] hover:bg-white"
               >
                 Learn More
               </Button>
@@ -128,7 +128,7 @@ export function HeroSection() {
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, ease: "easeOut" }}
             viewport={{ once: true, amount: 0.25 }}
-            className="relative min-h-[520px]"
+            className="relative min-h-130"
           >
             <div className="absolute inset-0 rounded-[2.5rem] bg-[#7d100b] shadow-[0_35px_90px_rgba(11,45,91,0.26)] lg:rotate-2" />
             <div

@@ -95,7 +95,7 @@ export function FeaturesSection() {
                     </p>
                   </div>
 
-                  <div className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F8C65A]/[0.18] text-[#0B2D5B] ring-1 ring-[#F8C65A]/30 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0B2D5B] group-hover:text-white">
+                  <div className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F8C65A]/18 text-[#0B2D5B] ring-1 ring-[#F8C65A]/30 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0B2D5B] group-hover:text-white">
                     <HugeiconsIcon icon={feature.icon} className="h-6 w-6" />
                   </div>
                 </div>
