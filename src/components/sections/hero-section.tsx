@@ -55,7 +55,10 @@ export function HeroSection() {
               variants={itemVariants}
               className="inline-flex items-center gap-2 rounded-full border border-[#E5D2A1] bg-white/80 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-[#0B2D5B] shadow-sm"
             >
-              <span className="h-2 w-2 rounded-full bg-[#F8C65A]" />
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F8C65A]/80 opacity-75"></span>
+                <span className="relative inline-flex size-2 rounded-full bg-[#F8C65A]"></span>
+              </span>
               <span>STRONGER TOGETHER</span>
             </motion.div>
 
@@ -158,7 +161,7 @@ export function HeroSection() {
 
             <motion.div
               animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               className="absolute -left-4 top-12 rounded-3xl border border-white/70 bg-white/90 p-5 shadow-[0_24px_60px_rgba(15,23,42,0.16)] backdrop-blur sm:left-0"
             >
               <div className="text-3xl font-black text-[#0B2D5B]">22K+</div>
