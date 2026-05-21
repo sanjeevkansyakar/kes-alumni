@@ -109,7 +109,7 @@ export default function AlumniCarousel() {
 
   return (
     <section
-      className="overflow-hidden bg-[#F7FAFD] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="overflow-hidden bg-[#fdf7f7] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -120,7 +120,7 @@ export default function AlumniCarousel() {
               Featured Alumni
             </span>
 
-            <h2 className="text-4xl font-black tracking-tight text-[#071D3A] sm:text-5xl lg:text-6xl">
+            <h2 className="text-4xl font-extrabold tracking-tight text-[#7d100b] sm:text-5xl lg:text-6xl">
               Inspiring Alumni, Global Impact
             </h2>
           </div>
@@ -129,7 +129,7 @@ export default function AlumniCarousel() {
             <button
               onClick={prev}
               aria-label="Previous"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B2D5B] shadow-sm transition-all duration-200 hover:border-[#0B2D5B] hover:bg-[#0B2D5B] hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#7d100b] shadow-sm transition-all duration-200 hover:border-[#7d100b] hover:bg-[#7d100b] hover:text-white"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -147,7 +147,7 @@ export default function AlumniCarousel() {
             <button
               onClick={next}
               aria-label="Next"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B2D5B] shadow-sm transition-all duration-200 hover:border-[#0B2D5B] hover:bg-[#0B2D5B] hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#7d100b] shadow-sm transition-all duration-200 hover:border-[#7d100b] hover:bg-[#7d100b] hover:text-white"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -168,28 +168,28 @@ export default function AlumniCarousel() {
           {visibleAlumni.map((alumni) => (
             <div
               key={alumni.id}
-              className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(11,45,91,0.12)]"
+              className="group overflow-hidden rounded-[2rem] border border-neutral-200 bg-white shadow-[0_18px_50px_rgba(42,15,15,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(91,11,11,0.12)]"
             >
-              <div className="relative aspect-[1.15/0.9] overflow-hidden bg-[#EAF1FB]">
+              <div className="relative aspect-[1.15/0.9] overflow-hidden bg-[#fbeaea]">
                 <img
                   src={alumni.image}
                   alt={alumni.name}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top items-start transition-transform duration-500 group-hover:scale-105"
                 />
 
-                <div className="absolute inset-0 bg-linear-to-t from-[#071D3A]/75 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="absolute inset-0 bg-linear-to-t from-[#3e080bab] via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               </div>
 
               <div className="p-5">
-                <div className="mb-3 inline-flex rounded-full bg-[#EEF5FF] px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-[#0B4EA2]">
+                <div className="mb-3 inline-flex rounded-full bg-[#ffeeee] px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-[#7d100b]">
                   Featured Alumni
                 </div>
 
-                <h3 className="text-xl font-black leading-tight tracking-tight text-[#071D3A]">
+                <h3 className="text-xl font-black leading-tight tracking-tight text-[#7d100b]">
                   {alumni.name}
                 </h3>
 
-                <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-600">
+                <p className="mt-3 line-clamp-2 text-sm leading-6 text-neutral-600">
                   {alumni.institution}
                 </p>
 
@@ -210,7 +210,7 @@ export default function AlumniCarousel() {
               className="h-2 transition-all duration-300"
               style={{
                 width: currentIndex === i ? "24px" : "8px",
-                backgroundColor: currentIndex === i ? "#0B2D5B" : "#c5d0e8",
+                backgroundColor: currentIndex === i ? "#7d100b" : "#c5d0e8",
                 borderRadius: currentIndex === i ? "4px" : "9999px",
               }}
             />

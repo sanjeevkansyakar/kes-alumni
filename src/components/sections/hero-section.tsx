@@ -39,7 +39,7 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden bg-[#F8F5EE] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 lg:px-8 lg:pb-24">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(248,198,90,0.24),transparent_30%),linear-gradient(135deg,rgba(11,45,91,0.08),transparent_42%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(248,198,90,0.24),transparent_30%),linear-gradient(135deg,rgba(91,11,11,0.08),transparent_42%)]" />
       <div className="absolute inset-x-0 bottom-0 h-36 bg-linear-to-t from-white to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
@@ -53,32 +53,46 @@ export function HeroSection() {
           >
             <motion.div
               variants={itemVariants}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E5D2A1] bg-white/80 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-[#7d100b] shadow-sm"
+              className="relative inline-flex overflow-hidden rounded-full p-px"
             >
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F8C65A]/80 opacity-75"></span>
-                <span className="relative inline-flex size-2 rounded-full bg-[#F8C65A]"></span>
-              </span>
-              <span>STRONGER TOGETHER</span>
+              <motion.div
+                className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#7d100b,#a20b0b,#F8C65A,#7d100b)]"
+                animate={{ rotate: 360 }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              />
+
+              <div className="relative z-10 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-[#7d100b]">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F8C65A]/80 opacity-75"></span>
+
+                  <span className="relative inline-flex size-2 rounded-full bg-[#F8C65A]"></span>
+                </span>
+
+                <span>STRONGER TOGETHER</span>
+              </div>
             </motion.div>
 
             <motion.div variants={itemVariants} className="space-y-4">
-              <p className="text-sm font-black uppercase tracking-[0.2em] text-[#B57A12] sm:text-base">
+              {/* <p className="text-sm font-black uppercase tracking-[0.2em] text-[#B57A12] sm:text-base">
                 STRONGER TOGETHER
-              </p>
-              <h1 className="max-w-5xl text-5xl font-black leading-[0.96] tracking-tight text-[#071D3A] sm:text-6xl lg:text-7xl">
+              </p> */}
+              <h1 className="max-w-5xl text-5xl font-extrabold leading-[0.96] tracking-tight text-[#071D3A] sm:text-6xl lg:text-7xl">
                 <span className="bg-linear-to-r from-[#3a0707] via-[#7d100b] to-[#a81515] bg-clip-text text-transparent">
                   Connect. Collaborate. Contribute.
                 </span>
               </h1>
-              <p className="text-2xl font-extrabold text-[#7d100b] sm:text-3xl">
+              <p className="text-2xl font-extrabold text-[#a20b0b] sm:text-3xl">
                 Strengthening Our Legacy Together.
               </p>
             </motion.div>
 
             <motion.p
               variants={itemVariants}
-              className="max-w-xl text-lg leading-8 text-slate-600 sm:text-xl"
+              className="max-w-xl text-lg leading-8 text-neutral-600 sm:text-xl"
             >
               Connect with your alumni, share experiences, stay updated with
               latest events and be part of the future growth of KES Institutes.
@@ -97,7 +111,7 @@ export function HeroSection() {
               </Button>
               <Button
                 variant="outline"
-                className="h-13 rounded-full border-2 border-[#7d100b] bg-white/70 px-8 text-base font-bold text-[#7d100b] hover:bg-white"
+                className="h-13 rounded-full border-2 border-[#7d100b] bg-white/70 px-8 text-base font-bold text-[#7d100b] hover:text-[#3a0707] hover:bg-white"
               >
                 Learn More
               </Button>
@@ -110,12 +124,12 @@ export function HeroSection() {
               {heroStats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="border-r border-slate-200/70 px-4 py-4 last:border-r-0 sm:px-6"
+                  className="border-r border-neutral-200/70 px-4 py-4 last:border-r-0 sm:px-6"
                 >
                   <div className="text-2xl font-black text-[#7d100b] sm:text-3xl">
                     {stat.value}
                   </div>
-                  <div className="mt-1 text-xs font-semibold leading-4 text-slate-500 sm:text-sm">
+                  <div className="mt-1 text-xs font-semibold leading-4 text-neutral-500 sm:text-sm">
                     {stat.label}
                   </div>
                 </div>
@@ -171,7 +185,7 @@ export function HeroSection() {
             >
               <div className="text-3xl font-black text-[#7d100b]">22K+</div>
 
-              <div className="mt-1 text-sm font-semibold text-slate-500">
+              <div className="mt-1 text-sm font-semibold text-neutral-500">
                 Active members
               </div>
             </motion.div>
@@ -186,7 +200,7 @@ export function HeroSection() {
               className="absolute -right-2 bottom-16 rounded-3xl border border-[#F8C65A]/50 bg-[#FFF8E5] p-5 shadow-[0_24px_60px_rgba(181,122,18,0.16)] sm:right-0"
             >
               <div className="text-3xl font-black text-[#B57A12]">45+</div>
-              <div className="mt-1 text-sm font-semibold text-slate-600">
+              <div className="mt-1 text-sm font-semibold text-neutral-600">
                 Countries
               </div>
             </motion.div> */}

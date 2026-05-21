@@ -29,14 +29,14 @@ export default function GlobalAlumni() {
   ];
 
   const pins = [
-    { top: "38%", left: "22%", color: "blue" }, // North America West
-    { top: "52%", left: "26%", color: "blue" }, // Central America
-    { top: "75%", left: "32%", color: "blue" }, // South America
-    { top: "42%", left: "48%", color: "blue" }, // Europe
-    { top: "55%", left: "46%", color: "blue" }, // West Africa
-    { top: "45%", left: "62%", color: "blue" }, // Middle East
-    { top: "54%", left: "72%", color: "red" }, // India (Highlighted)
-    { top: "78%", left: "82%", color: "blue" }, // Australia
+    { top: "38%", left: "22%", color: "red" }, // North America West
+    { top: "52%", left: "26%", color: "red" }, // Central America
+    { top: "75%", left: "32%", color: "red" }, // South America
+    { top: "42%", left: "48%", color: "red" }, // Europe
+    { top: "55%", left: "46%", color: "red" }, // West Africa
+    { top: "45%", left: "62%", color: "red" }, // Middle East
+    { top: "54%", left: "72%", color: "blue" }, // India (Highlighted)
+    { top: "78%", left: "82%", color: "red" }, // Australia
   ];
 
   return (
@@ -46,14 +46,14 @@ export default function GlobalAlumni() {
           <h3 className="mb-3 text-xs font-black uppercase tracking-[0.22em] text-[#B57A12] sm:text-sm">
             Our Global Community
           </h3>
-          <h2 className="text-4xl font-black tracking-tight text-[#071D3A] md:text-5xl lg:text-6xl">
+          <h2 className="text-4xl font-extrabold tracking-tight text-[#7d100b] md:text-5xl lg:text-6xl">
             Alumni Around the World
           </h2>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-stretch">
-          <div className="relative min-h-[360px] overflow-hidden rounded-[2rem] border border-slate-200 bg-[#F7FAFD] p-5 shadow-[0_24px_70px_rgba(15,23,42,0.08)] sm:min-h-[520px] sm:p-8">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_68%_45%,rgba(248,198,90,0.18),transparent_18%),linear-gradient(135deg,rgba(11,78,162,0.08),transparent_45%)]" />
+          <div className="relative min-h-[360px] overflow-hidden rounded-[2rem] border border-slate-200 bg-[#fdf7f7] p-5 shadow-[0_24px_70px_rgba(42,15,15,0.08)] sm:min-h-[520px] sm:p-8">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_68%_45%,rgba(248,198,90,0.18),transparent_18%),linear-gradient(135deg,rgba(162,11,11,0.08),transparent_45%)]" />
             <img
               src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg"
               alt="World Map"
@@ -80,15 +80,19 @@ export default function GlobalAlumni() {
                   key={idx}
                   className="flex items-center gap-5 py-6 first:pt-0 last:pb-0 lg:py-7"
                 >
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white bg-white text-[#0B4EA2] shadow-sm">
-                    <HugeiconsIcon size={28} icon={stat.icon} color="currentColor" />
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white bg-white text-[#7d100b] shadow-sm">
+                    <HugeiconsIcon
+                      size={28}
+                      icon={stat.icon}
+                      color="currentColor"
+                    />
                   </div>
 
                   <div>
-                    <h4 className="mb-2 text-3xl font-black leading-none text-[#071D3A] lg:text-4xl">
+                    <h4 className="mb-2 text-3xl font-black leading-none text-[#7d100b] lg:text-4xl">
                       {stat.value}
                     </h4>
-                    <p className="text-sm font-bold text-slate-600 lg:text-base">
+                    <p className="text-sm font-bold text-neutral-600 lg:text-base">
                       {stat.label}
                     </p>
                   </div>

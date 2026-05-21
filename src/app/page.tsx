@@ -11,7 +11,7 @@ import { StayConnectedSection } from "@/components/sections/stay-connected-secti
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-[#071D3A]">
+    <main className="min-h-screen bg-white text-[#3a0707]">
       <HeroSection />
       <FeaturesSection />
       <AchievementsSection />

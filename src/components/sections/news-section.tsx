@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 const newsItems = [
   {
@@ -71,19 +72,19 @@ export function NewsSection() {
             >
               <div className="mb-6 flex items-end justify-between gap-4">
                 <div>
-                  <h3 className="text-4xl font-black tracking-tight text-[#071D3A] sm:text-5xl lg:text-6xl">
+                  <h3 className="text-4xl font-extrabold tracking-tight text-[#7d100b] sm:text-5xl lg:text-6xl">
                     NEWS &
                     <br />
                     HIGHLIGHTS
                   </h3>
                 </div>
 
-                <a
+                <Link
                   href="#"
-                  className="shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#0B2D5B] transition-all duration-300 hover:border-[#0B2D5B] hover:bg-[#0B2D5B] hover:text-white"
+                  className="shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#7d100b] transition-all duration-300 hover:border-[#7d100b] hover:bg-[#7d100b] hover:text-white"
                 >
                   View all
-                </a>
+                </Link>
               </div>
             </motion.div>
 
@@ -96,10 +97,10 @@ export function NewsSection() {
             >
               {newsItems.map((item, index) => (
                 <motion.div key={index} variants={itemVariants}>
-                  <div className="group cursor-pointer rounded-3xl border border-white bg-white/88 p-6 shadow-[0_16px_45px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_65px_rgba(11,45,91,0.10)]">
+                  <div className="group cursor-pointer rounded-3xl border border-white bg-white/88 p-6 shadow-[0_16px_45px_rgba(42,15,15,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_65px_rgba(91,11,11,0.10)]">
                     <div className="flex items-start gap-5">
                       <div className="flex min-w-fit flex-col pt-1">
-                        <span className="text-3xl font-black leading-none tracking-tight text-[#0B2D5B]">
+                        <span className="text-3xl font-black leading-none tracking-tight text-[#7d100b]">
                           {item.date}
                         </span>
 
@@ -111,11 +112,11 @@ export function NewsSection() {
                       <div className="mt-1 h-14 w-px bg-slate-200" />
 
                       <div className="flex-1">
-                        <h4 className="mb-2 text-lg font-black leading-tight text-[#071D3A] transition-colors group-hover:text-[#0B4EA2]">
+                        <h4 className="mb-2 text-lg font-black leading-tight text-[#3a0707] transition-colors group-hover:text-[#a20b0b]">
                           {item.title}
                         </h4>
 
-                        <p className="text-sm leading-7 text-slate-600">
+                        <p className="text-sm leading-7 text-neutral-600">
                           {item.description}
                         </p>
                       </div>
@@ -137,17 +138,17 @@ export function NewsSection() {
             >
               <div className="mb-6 flex items-end justify-between gap-4">
                 <div>
-                  <h3 className="text-4xl font-black tracking-tight text-[#071D3A] sm:text-5xl lg:text-6xl">
+                  <h3 className="text-4xl font-extrabold tracking-tight text-[#7d100b] sm:text-5xl lg:text-6xl">
                     FEATURED GALLERY
                   </h3>
                 </div>
 
-                <a
+                <Link
                   href="#"
-                  className="shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#0B2D5B] transition-all duration-300 hover:border-[#0B2D5B] hover:bg-[#0B2D5B] hover:text-white"
+                  className="shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#7d100b] transition-all duration-300 hover:border-[#7d100b] hover:bg-[#7d100b] hover:text-white"
                 >
                   View all gallery
-                </a>
+                </Link>
               </div>
             </motion.div>
 
@@ -162,10 +163,10 @@ export function NewsSection() {
                 <motion.div
                   key={src}
                   variants={itemVariants}
-                  className={`group relative overflow-hidden rounded-[2rem] bg-slate-200 shadow-[0_18px_55px_rgba(15,23,42,0.08)] ${
+                  className={`group relative overflow-hidden rounded-[2rem] bg-neutral-200 shadow-[0_18px_55px_rgba(42,15,15,0.08)] ${
                     index === 0
                       ? "aspect-[1.02/1.25] sm:row-span-2 sm:aspect-auto"
-                      : "aspect-square"
+                      : ""
                   }`}
                 >
                   <img
@@ -175,7 +176,7 @@ export function NewsSection() {
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
 
-                  <div className="absolute inset-0 bg-linear-to-t from-[#071D3A]/35 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-60" />
+                  <div className="absolute inset-0 opacity-80 transition-opacity duration-300 group-hover:opacity-60" />
                 </motion.div>
               ))}
             </motion.div>

@@ -153,7 +153,7 @@ export function Header() {
                     <>
                       <button
                         onClick={() => toggleMobileSubmenu(item.label)}
-                        className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-blue-50"
+                        className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-neutral-700 transition-colors hover:bg-red-50"
                       >
                         <span>{item.label}</span>
                         <HugeiconsIcon
@@ -168,12 +168,12 @@ export function Header() {
 
                       {/* Mobile Submenu */}
                       {expandedMobileItem === item.label && (
-                        <div className="mx-4 mb-2 rounded-2xl border border-red-100 bg-[#F4F8FD] p-2">
+                        <div className="mx-4 mb-2 rounded-2xl border border-red-100 bg-[#fdf4f4] p-2">
                           {item?.items?.map((subItem) => (
                             <Link
                               key={subItem.label}
                               href={subItem.href}
-                              className="block rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-white hover:text-[#7d100b]"
+                              className="block rounded-xl px-4 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:bg-white hover:text-[#7d100b]"
                             >
                               {subItem.label}
                             </Link>
@@ -184,7 +184,7 @@ export function Header() {
                   ) : (
                     <Link
                       href={item.href}
-                      className="block rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-red-50 hover:text-[#7d100b]"
+                      className="block rounded-xl px-4 py-3 text-sm font-bold text-neutral-700 transition-colors hover:bg-red-50 hover:text-[#7d100b]"
                     >
                       {item.label}
                     </Link>
