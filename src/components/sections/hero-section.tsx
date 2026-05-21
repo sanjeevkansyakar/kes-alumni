@@ -53,7 +53,7 @@ export function HeroSection() {
           >
             <motion.div
               variants={itemVariants}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E5D2A1] bg-white/80 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-[#0B2D5B] shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E5D2A1] bg-white/80 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-[#7d100b] shadow-sm"
             >
               <span className="relative flex size-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F8C65A]/80 opacity-75"></span>
@@ -67,11 +67,11 @@ export function HeroSection() {
                 STRONGER TOGETHER
               </p>
               <h1 className="max-w-5xl text-5xl font-black leading-[0.96] tracking-tight text-[#071D3A] sm:text-6xl lg:text-7xl">
-                <span className="bg-linear-to-r from-[#071D3A] via-[#0B2D5B] to-[#155DA8] bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-[#3a0707] via-[#7d100b] to-[#a81515] bg-clip-text text-transparent">
                   Connect. Collaborate. Contribute.
                 </span>
               </h1>
-              <p className="text-2xl font-extrabold text-[#0B4EA2] sm:text-3xl">
+              <p className="text-2xl font-extrabold text-[#7d100b] sm:text-3xl">
                 Strengthening Our Legacy Together.
               </p>
             </motion.div>
@@ -88,7 +88,7 @@ export function HeroSection() {
               variants={itemVariants}
               className="flex flex-col gap-4 sm:flex-row"
             >
-              <Button className="h-[52px] rounded-full bg-[#0B2D5B] px-8 text-base font-bold text-white shadow-[0_18px_36px_rgba(11,45,91,0.25)] hover:bg-[#0B4EA2]">
+              <Button className="h-[52px] rounded-full bg-[#7d100b] px-8 text-base font-bold text-white shadow-[0_18px_36px_rgba(11,45,91,0.25)] hover:bg-[#a20b0b]">
                 Join the Network
                 <HugeiconsIcon
                   icon={ArrowRight02Icon}
@@ -97,7 +97,7 @@ export function HeroSection() {
               </Button>
               <Button
                 variant="outline"
-                className="h-[52px] rounded-full border-2 border-[#0B2D5B] bg-white/70 px-8 text-base font-bold text-[#0B2D5B] hover:bg-white"
+                className="h-[52px] rounded-full border-2 border-[#7d100b] bg-white/70 px-8 text-base font-bold text-[#7d100b] hover:bg-white"
               >
                 Learn More
               </Button>
@@ -112,7 +112,7 @@ export function HeroSection() {
                   key={stat.label}
                   className="border-r border-slate-200/70 px-4 py-4 last:border-r-0 sm:px-6"
                 >
-                  <div className="text-2xl font-black text-[#0B2D5B] sm:text-3xl">
+                  <div className="text-2xl font-black text-[#7d100b] sm:text-3xl">
                     {stat.value}
                   </div>
                   <div className="mt-1 text-xs font-semibold leading-4 text-slate-500 sm:text-sm">
@@ -130,14 +130,14 @@ export function HeroSection() {
             viewport={{ once: true, amount: 0.25 }}
             className="relative min-h-[520px]"
           >
-            <div className="absolute inset-0 rounded-[2.5rem] bg-[#0B2D5B] shadow-[0_35px_90px_rgba(11,45,91,0.26)] lg:rotate-2" />
+            <div className="absolute inset-0 rounded-[2.5rem] bg-[#7d100b] shadow-[0_35px_90px_rgba(11,45,91,0.26)] lg:rotate-2" />
             <div
-              className="absolute inset-3 overflow-hidden rounded-[2rem] bg-cover bg-center shadow-2xl"
-              style={{ backgroundImage: "url('/assets/hero-image.png')" }}
+              className="absolute inset-3 overflow-hidden rounded-[2rem] bg-contain bg-center bg-no-repeat shadow-2xl"
+              style={{ backgroundImage: "url('/assets/hero.jpg')" }}
             >
-              <div className="absolute inset-0 bg-linear-to-t from-[#071D3A]/[0.82] via-[#071D3A]/[0.24] to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-[#500a0ed1] via-[#071D3A]/24 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                <div className="max-w-sm rounded-3xl border border-white/20 bg-white/[0.14] p-5 text-white shadow-2xl backdrop-blur-md">
+                <div className="max-w-sm rounded-3xl border border-white/20 bg-white/14 p-5 text-white shadow-2xl backdrop-blur-md">
                   <div className="mt-3 grid grid-cols-3 gap-3">
                     {[
                       { icon: UserGroup02Icon, label: "Network" },
@@ -146,7 +146,7 @@ export function HeroSection() {
                     ].map((item) => (
                       <div
                         key={item.label}
-                        className="rounded-2xl bg-white/[0.12] p-3 text-center"
+                        className="rounded-2xl bg-white/12 p-3 text-center"
                       >
                         <HugeiconsIcon
                           icon={item.icon}
@@ -160,11 +160,17 @@ export function HeroSection() {
             </div>
 
             <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -left-4 top-12 rounded-3xl border border-white/70 bg-white/90 p-5 shadow-[0_24px_60px_rgba(15,23,42,0.16)] backdrop-blur sm:left-0"
+              animate={{ y: [0, -12, 0] }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                repeatType: "mirror",
+                ease: [0.42, 0, 0.58, 1],
+              }}
+              className="absolute -left-4 top-12 rounded-3xl border border-white/70 bg-white/90 p-5 shadow-[0_24px_60px_rgba(15,23,42,0.16)] backdrop-blur will-change-transform sm:left-0"
             >
-              <div className="text-3xl font-black text-[#0B2D5B]">22K+</div>
+              <div className="text-3xl font-black text-[#7d100b]">22K+</div>
+
               <div className="mt-1 text-sm font-semibold text-slate-500">
                 Active members
               </div>

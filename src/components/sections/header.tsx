@@ -69,7 +69,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/40 bg-white/[0.82] shadow-[0_10px_40px_rgba(15,23,42,0.06)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/40 bg-white/82 shadow-[0_10px_40px_rgba(15,23,42,0.06)] backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-18 items-center justify-between sm:h-20">
           <Link href="/" className="group shrink-0">
@@ -89,7 +89,7 @@ export function Header() {
           <nav className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-white/70 px-2 py-1.5 shadow-sm lg:flex">
             {navItems.map((item) => (
               <div key={item.label} className="relative group">
-                <button className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-blue-50 hover:text-[#0B4EA2]">
+                <button className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-red-50 hover:text-[#7d100b]">
                   {item.label}
                   {"items" in item && (
                     <HugeiconsIcon
@@ -105,7 +105,7 @@ export function Header() {
                       <Link
                         key={subItem.label}
                         href={subItem.href}
-                        className="block rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition-colors hover:bg-[#EEF5FF] hover:text-[#0B4EA2]"
+                        className="block rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition-colors hover:bg-[#ffeeee] hover:text-[#7d100b]"
                       >
                         {subItem.label}
                       </Link>
@@ -119,11 +119,11 @@ export function Header() {
           <div className="flex items-center gap-2 sm:gap-3">
             <Button
               variant="outline"
-              className="hidden h-10 rounded-full border-slate-300 bg-white px-5 text-sm font-bold text-[#0B2D5B] hover:border-[#0B4EA2] hover:bg-blue-50 sm:inline-flex"
+              className="hidden h-10 rounded-full border-slate-300 bg-white px-5 text-sm font-bold text-[#7d100b] hover:text-[#7d100b] hover:border-[#7d100b] hover:bg-red-50 sm:inline-flex"
             >
               Login
             </Button>
-            <Button className="h-10 rounded-full bg-[#0B2D5B] px-5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(11,45,91,0.22)] hover:bg-[#0B4EA2] sm:px-6">
+            <Button className="h-10 rounded-full bg-[#7d100b] px-5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(11,45,91,0.22)] hover:bg-[#a20b0b] sm:px-6">
               Register
             </Button>
 
@@ -132,7 +132,7 @@ export function Header() {
                 setIsMobileMenuOpen(!isMobileMenuOpen);
                 setExpandedMobileItem(null);
               }}
-              className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white p-2 text-[#0B2D5B] transition-colors hover:bg-blue-50 lg:hidden"
+              className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white p-2 text-[#7d100b] transition-colors hover:bg-red-50 lg:hidden"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
@@ -145,7 +145,7 @@ export function Header() {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white/[0.96] pb-4 pt-3 backdrop-blur-xl">
+          <div className="lg:hidden border-t border-slate-200 bg-white/96 pb-4 pt-3 backdrop-blur-xl">
             <div className="space-y-1">
               {navItems.map((item) => (
                 <div key={item.label}>
@@ -168,12 +168,12 @@ export function Header() {
 
                       {/* Mobile Submenu */}
                       {expandedMobileItem === item.label && (
-                        <div className="mx-4 mb-2 rounded-2xl border border-blue-100 bg-[#F4F8FD] p-2">
+                        <div className="mx-4 mb-2 rounded-2xl border border-red-100 bg-[#F4F8FD] p-2">
                           {item?.items?.map((subItem) => (
                             <Link
                               key={subItem.label}
                               href={subItem.href}
-                              className="block rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-white hover:text-[#0B4EA2]"
+                              className="block rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-white hover:text-[#7d100b]"
                             >
                               {subItem.label}
                             </Link>
@@ -184,7 +184,7 @@ export function Header() {
                   ) : (
                     <Link
                       href={item.href}
-                      className="block rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-blue-50 hover:text-[#0B4EA2]"
+                      className="block rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-red-50 hover:text-[#7d100b]"
                     >
                       {item.label}
                     </Link>
@@ -196,11 +196,11 @@ export function Header() {
             <div className="mt-3 space-y-2 border-t border-slate-200 p-4 sm:hidden">
               <Button
                 variant="outline"
-                className="h-10 w-full rounded-full border-slate-300 bg-white text-sm font-bold text-[#0B2D5B] hover:bg-blue-50"
+                className="h-10 w-full rounded-full border-slate-300 bg-white text-sm font-bold text-[#7d100b] hover:bg-red-50"
               >
                 Login
               </Button>
-              <Button className="h-10 w-full rounded-full bg-[#0B2D5B] text-sm font-bold text-white hover:bg-[#0B4EA2]">
+              <Button className="h-10 w-full rounded-full bg-[#7d100b] text-sm font-bold text-white hover:bg-[#a20b0b]">
                 Register
               </Button>
             </div>
