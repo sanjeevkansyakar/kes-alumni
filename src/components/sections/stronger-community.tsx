@@ -1,4 +1,3 @@
-import React from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   UserSearch01Icon,
@@ -44,40 +43,35 @@ export default function StrongerCommunity() {
   ];
 
   return (
-    <section className="w-full bg-linear-to-b from-[#F4F8FD] to-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="max-w-360 mx-auto">
-        {/* Section Header */}
-        <div className="text-center mb-12 md:mb-16">
-          <h3 className="text-[#2563EB] font-bold text-xs sm:text-sm tracking-[0.15em] uppercase mb-3">
+    <section className="relative overflow-hidden bg-[#F7FAFD] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+      <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(11,45,91,0.05),transparent_35%),radial-gradient(circle_at_top_right,rgba(248,198,90,0.14),transparent_28%)]" />
+
+      <div className="relative mx-auto max-w-7xl">
+        <div className="mb-14 max-w-3xl">
+          <h3 className="mb-3 text-xs font-black uppercase tracking-[0.22em] text-[#B57A12] sm:text-sm">
             What We Do
           </h3>
-          <h2 className="text-3xl md:text-4xl lg:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+
+          <h2 className="text-4xl font-black tracking-tight text-[#071D3A] md:text-5xl lg:text-6xl">
             Building a Stronger Community
           </h2>
         </div>
 
-        {/* 6-Column Grid for large screens, shrinking for smaller ones */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-5 md:gap-6">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-[1.5rem] p-6 md:p-8 flex flex-col items-center text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_15px_40px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 ease-in-out"
+              className="group rounded-3xl border border-white bg-white/[0.82] p-6 shadow-[0_18px_55px_rgba(15,23,42,0.06)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(11,45,91,0.12)] sm:p-7"
             >
-              {/* Icon Container */}
-              <div className="mb-6 flex items-center justify-center h-14 w-14 rounded-full bg-blue-50/50">
-                <HugeiconsIcon
-                  size={32}
-                  icon={service.icon}
-                  color="#1E40AF"
-                  strokeWidth={2}
-                />
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF5FF] text-[#0B4EA2] ring-1 ring-blue-100 transition-all duration-300 group-hover:bg-[#0B2D5B] group-hover:text-white">
+                <HugeiconsIcon icon={service.icon} size={28} strokeWidth={2} />
               </div>
 
-              {/* Text Content */}
-              <h4 className="text-lg font-bold text-[#0F172A] mb-3">
+              <h4 className="mb-3 text-xl font-black tracking-tight text-[#071D3A]">
                 {service.title}
               </h4>
-              <p className="text-sm font-medium text-gray-500 leading-relaxed">
+
+              <p className="max-w-xs text-sm leading-7 text-slate-600">
                 {service.description}
               </p>
             </div>

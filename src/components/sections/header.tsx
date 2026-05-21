@@ -9,6 +9,7 @@ import {
   Cancel01Icon,
   Menu01Icon,
 } from "@hugeicons/core-free-icons";
+import Image from "next/image";
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -68,21 +69,27 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 sm:h-20">
-          {/* Logo */}
-          <Link href="/" className="shrink-0 group">
-            <div className="text-xl sm:text-2xl font-bold text-blue-600 group-hover:text-blue-700 transition-colors">
-              KES.NETWORK
+    <header className="sticky top-0 z-50 border-b border-white/40 bg-white/[0.82] shadow-[0_10px_40px_rgba(15,23,42,0.06)] backdrop-blur-xl">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-18 items-center justify-between sm:h-20">
+          <Link href="/" className="group shrink-0">
+            <div className="flex items-center">
+              <div className="relative h-20 w-20 sm:h-24 sm:w-24 lg:h-28 lg:w-28">
+                <Image
+                  src="/assets/kes-logo.jpg"
+                  alt="KES Alumni Logo"
+                  fill
+                  priority
+                  className="object-contain"
+                />
+              </div>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-white/70 px-2 py-1.5 shadow-sm lg:flex">
             {navItems.map((item) => (
               <div key={item.label} className="relative group">
-                <button className="p-2 text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors flex items-center gap-1">
+                <button className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-blue-50 hover:text-[#0B4EA2]">
                   {item.label}
                   {"items" in item && (
                     <HugeiconsIcon
@@ -92,14 +99,13 @@ export function Header() {
                   )}
                 </button>
 
-                {/* Desktop Dropdown */}
                 {"items" in item && (
-                  <div className="absolute left-0 mt-0 w-48 bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2">
+                  <div className="invisible absolute left-0 top-full mt-3 w-64 translate-y-2 rounded-2xl border border-slate-200 bg-white/95 p-2 opacity-0 shadow-[0_24px_70px_rgba(15,23,42,0.16)] backdrop-blur-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                     {item?.items?.map((subItem) => (
                       <Link
                         key={subItem.label}
                         href={subItem.href}
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                        className="block rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition-colors hover:bg-[#EEF5FF] hover:text-[#0B4EA2]"
                       >
                         {subItem.label}
                       </Link>
@@ -110,25 +116,23 @@ export function Header() {
             ))}
           </nav>
 
-          {/* Auth Buttons */}
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Button
               variant="outline"
-              className="hidden sm:inline-flex text-sm h-9 border-blue-600 text-blue-600 hover:bg-blue-50"
+              className="hidden h-10 rounded-full border-slate-300 bg-white px-5 text-sm font-bold text-[#0B2D5B] hover:border-[#0B4EA2] hover:bg-blue-50 sm:inline-flex"
             >
               Login
             </Button>
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white text-sm h-9 px-4 sm:px-6">
+            <Button className="h-10 rounded-full bg-[#0B2D5B] px-5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(11,45,91,0.22)] hover:bg-[#0B4EA2] sm:px-6">
               Register
             </Button>
 
-            {/* Mobile Menu Button */}
             <button
               onClick={() => {
                 setIsMobileMenuOpen(!isMobileMenuOpen);
                 setExpandedMobileItem(null);
               }}
-              className="lg:hidden inline-flex items-center justify-center p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white p-2 text-[#0B2D5B] transition-colors hover:bg-blue-50 lg:hidden"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
@@ -140,17 +144,16 @@ export function Header() {
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-gray-200 bg-gray-50">
-            <div className="py-2 space-y-1">
+          <div className="lg:hidden border-t border-slate-200 bg-white/[0.96] pb-4 pt-3 backdrop-blur-xl">
+            <div className="space-y-1">
               {navItems.map((item) => (
                 <div key={item.label}>
                   {"items" in item ? (
                     <>
                       <button
                         onClick={() => toggleMobileSubmenu(item.label)}
-                        className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors"
+                        className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-blue-50"
                       >
                         <span>{item.label}</span>
                         <HugeiconsIcon
@@ -165,12 +168,12 @@ export function Header() {
 
                       {/* Mobile Submenu */}
                       {expandedMobileItem === item.label && (
-                        <div className="bg-white border-l-4 border-blue-600">
+                        <div className="mx-4 mb-2 rounded-2xl border border-blue-100 bg-[#F4F8FD] p-2">
                           {item?.items?.map((subItem) => (
                             <Link
                               key={subItem.label}
                               href={subItem.href}
-                              className="block px-6 py-2.5 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                              className="block rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-white hover:text-[#0B4EA2]"
                             >
                               {subItem.label}
                             </Link>
@@ -181,7 +184,7 @@ export function Header() {
                   ) : (
                     <Link
                       href={item.href}
-                      className="block px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition-colors rounded"
+                      className="block rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-blue-50 hover:text-[#0B4EA2]"
                     >
                       {item.label}
                     </Link>
@@ -190,15 +193,14 @@ export function Header() {
               ))}
             </div>
 
-            {/* Mobile Auth Buttons */}
-            <div className="border-t border-gray-200 p-4 space-y-2 sm:hidden">
+            <div className="mt-3 space-y-2 border-t border-slate-200 p-4 sm:hidden">
               <Button
                 variant="outline"
-                className="w-full text-sm h-9 border-blue-600 text-blue-600 hover:bg-blue-50"
+                className="h-10 w-full rounded-full border-slate-300 bg-white text-sm font-bold text-[#0B2D5B] hover:bg-blue-50"
               >
                 Login
               </Button>
-              <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm h-9">
+              <Button className="h-10 w-full rounded-full bg-[#0B2D5B] text-sm font-bold text-white hover:bg-[#0B4EA2]">
                 Register
               </Button>
             </div>

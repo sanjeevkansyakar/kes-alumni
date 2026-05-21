@@ -13,7 +13,7 @@ import { Footer } from "@/components/sections/footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white text-[#071D3A]">
       <Header />
       <HeroSection />
       <FeaturesSection />

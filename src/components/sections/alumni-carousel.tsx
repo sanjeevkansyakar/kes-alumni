@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface Alumni {
   id: number;
@@ -32,7 +32,7 @@ const alumniData: Alumni[] = [
     id: 3,
     name: "Gauri Sansare",
     institution: "KES Shri Jayantilal H Patel Law College",
-    batch: "2016–2021 (B.L.S. LL.B)",
+    batch: "2016-2021 (B.L.S. LL.B)",
     image:
       "https://d1h684srpghjti.cloudfront.net/assets/images/gallary_photos/t1774533427_u9DWWhTBMn.jpg?w=320&format=webp",
   },
@@ -40,7 +40,7 @@ const alumniData: Alumni[] = [
     id: 4,
     name: "Gauri Sansare",
     institution: "KES Shri Jayantilal H Patel Law College",
-    batch: "2016–2021 (B.L.S. LL.B)",
+    batch: "2016-2021 (B.L.S. LL.B)",
     image:
       "https://d1h684srpghjti.cloudfront.net/assets/images/gallary_photos/t1774277581_OPLMa0KCMj.jpg?w=320&format=webp",
   },
@@ -93,125 +93,124 @@ export default function AlumniCarousel() {
   useEffect(() => {
     if (isPaused) return;
     autoPlayRef.current = setInterval(() => {
-      setCurrentIndex((prev) => (prev === TOTAL_SLIDES - 1 ? 0 : prev + 1));
+      setCurrentIndex((prevIndex) =>
+        prevIndex === TOTAL_SLIDES - 1 ? 0 : prevIndex + 1,
+      );
     }, AUTO_PLAY_INTERVAL);
     return () => {
       if (autoPlayRef.current) clearInterval(autoPlayRef.current);
     };
   }, [isPaused]);
 
+  const visibleAlumni = alumniData.slice(
+    currentIndex,
+    currentIndex + ITEMS_PER_VIEW,
+  );
+
   return (
     <section
-      className="bg-[#eef2fb] py-[72px] font-sans min-h-[480px]"
+      className="overflow-hidden bg-[#F7FAFD] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="max-w-[1400px] mx-auto px-2 sm:px-4 lg:px-6">
-        {/* Header */}
-        <span className="block text-center text-[11px] font-semibold tracking-[0.12em] uppercase text-[#3b6ef0] mb-2.5">
-          Featured Alumni
-        </span>
-        <h2 className="text-center text-[#0f172a] text-[28px] sm:text-[34px] font-semibold tracking-tight mb-10">
-          Inspiring Alumni, Global Impact
-        </h2>
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <span className="mb-3 block text-xs font-black uppercase tracking-[0.22em] text-[#B57A12]">
+              Featured Alumni
+            </span>
 
-        {/* Carousel row */}
-        <div className="flex items-center">
-          {/* Prev */}
-          <button
-            onClick={prev}
-            aria-label="Previous"
-            className="flex-shrink-0 w-10 h-10 rounded-full border border-[#d0d8f0] bg-white text-gray-600 flex items-center justify-center cursor-pointer z-10 shadow-sm transition-all duration-200 hover:bg-[#3b6ef0] hover:border-[#3b6ef0] hover:text-white hover:shadow-[0_4px_12px_rgba(59,110,240,0.28)] hover:scale-105"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-4 h-4"
-            >
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-          </button>
-
-          {/* Track container */}
-          <div className="flex-1 overflow-hidden mx-4 sm:mx-5">
-            <div
-              className="flex gap-4 sm:gap-5 transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
-              style={{
-                transform: `translateX(calc(-${currentIndex} * (100% / 3 + 16px / 3)))`,
-              }}
-            >
-              {alumniData.map((alumni) => (
-                <div
-                  key={alumni.id}
-                  className="flex-[0_0_calc((100%-32px)/3)] sm:flex-[0_0_calc((100%-40px)/3)] bg-white rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(15,23,42,0.07)] cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(15,23,42,0.13)] group"
-                >
-                  {/* Image — wide landscape ratio */}
-                  <div className="w-full aspect-[3/3.2] overflow-hidden bg-[#e8edf8]">
-                    <img
-                      src={alumni.image}
-                      alt={alumni.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-
-                  {/* Body */}
-                  <div className="px-4 pt-3.5 pb-4 border-t border-[#f1f4fb]">
-                    <p className="text-[13.5px] font-semibold text-[#0f172a] tracking-tight leading-snug mb-1">
-                      {alumni.name}
-                    </p>
-                    <p className="text-[11.5px] text-slate-500 leading-snug mb-1 line-clamp-2">
-                      {alumni.institution}
-                    </p>
-                    <p className="text-[11px] text-slate-400 leading-snug">
-                      {alumni.batch}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <h2 className="text-4xl font-black tracking-tight text-[#071D3A] sm:text-5xl lg:text-6xl">
+              Inspiring Alumni, Global Impact
+            </h2>
           </div>
 
-          {/* Next */}
-          <button
-            onClick={next}
-            aria-label="Next"
-            className="flex-shrink-0 w-10 h-10 rounded-full border border-[#d0d8f0] bg-white text-gray-600 flex items-center justify-center cursor-pointer z-10 shadow-sm transition-all duration-200 hover:bg-[#3b6ef0] hover:border-[#3b6ef0] hover:text-white hover:shadow-[0_4px_12px_rgba(59,110,240,0.28)] hover:scale-105"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-4 h-4"
+          <div className="flex gap-3">
+            <button
+              onClick={prev}
+              aria-label="Previous"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B2D5B] shadow-sm transition-all duration-200 hover:border-[#0B2D5B] hover:bg-[#0B2D5B] hover:text-white"
             >
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <button
+              onClick={next}
+              aria-label="Next"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B2D5B] shadow-sm transition-all duration-200 hover:border-[#0B2D5B] hover:bg-[#0B2D5B] hover:text-white"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        {/* Dots */}
-        <div
-          className="flex justify-center items-center gap-[7px] mt-8"
-          role="tablist"
-        >
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleAlumni.map((alumni) => (
+            <div
+              key={alumni.id}
+              className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(11,45,91,0.12)]"
+            >
+              <div className="relative aspect-[1.15/0.9] overflow-hidden bg-[#EAF1FB]">
+                <img
+                  src={alumni.image}
+                  alt={alumni.name}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+
+                <div className="absolute inset-0 bg-linear-to-t from-[#071D3A]/75 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+              </div>
+
+              <div className="p-5">
+                <div className="mb-3 inline-flex rounded-full bg-[#EEF5FF] px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-[#0B4EA2]">
+                  Featured Alumni
+                </div>
+
+                <h3 className="text-xl font-black leading-tight tracking-tight text-[#071D3A]">
+                  {alumni.name}
+                </h3>
+
+                <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-600">
+                  {alumni.institution}
+                </p>
+
+                <p className="mt-4 text-xs font-bold uppercase tracking-wide text-[#B57A12]">
+                  {alumni.batch}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 flex items-center justify-center gap-[7px]">
           {Array.from({ length: TOTAL_SLIDES }).map((_, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
               aria-label={`Go to slide ${i + 1}`}
-              role="tab"
-              aria-selected={currentIndex === i}
-              className="h-2 border-none p-0 cursor-pointer outline-none transition-all duration-300"
+              className="h-2 transition-all duration-300"
               style={{
                 width: currentIndex === i ? "24px" : "8px",
-                backgroundColor: currentIndex === i ? "#3b6ef0" : "#c5d0e8",
+                backgroundColor: currentIndex === i ? "#0B2D5B" : "#c5d0e8",
                 borderRadius: currentIndex === i ? "4px" : "9999px",
               }}
             />

@@ -1,147 +1,174 @@
-'use client'
+"use client";
 
-import { Call02Icon, Location03Icon } from '@hugeicons/core-free-icons'
-import { HugeiconsIcon } from '@hugeicons/react'
-import { motion } from 'framer-motion'
+import Image from "next/image";
+import {
+  Call02Icon,
+  Location03Icon,
+  Mail01Icon,
+  Facebook01Icon,
+  Linkedin01Icon,
+  InstagramIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 
-const footerSections = [
-    {
-        title: 'Quick Links',
-        links: [
-            { label: 'About Us', href: '#' },
-            { label: 'Contact', href: '#' },
-            { label: 'Stories', href: '#' },
-            { label: 'Gallery', href: '#' },
-        ],
-    },
-    {
-        title: 'Support',
-        links: [
-            { label: 'Help Center', href: '#' },
-            { label: 'Community', href: '#' },
-            { label: 'Terms of Use', href: '#' },
-            { label: 'Privacy Policy', href: '#' },
-        ],
-    },
-    {
-        title: 'Resources',
-        links: [
-            { label: 'Blog', href: '#' },
-            { label: 'Chapters', href: '#' },
-            { label: 'Events', href: '#' },
-            { label: 'Mentorship', href: '#' },
-        ],
-    },
-]
+const quickLinks = [
+  "About Trust",
+  "Institutes",
+  "CSR Activities",
+  "Mentorship",
+  "Jobs",
+  "Profile",
+];
+
+const policyLinks = [
+  "Privacy Policy",
+  "Terms of Use",
+  "Disclaimer",
+  "Platform Disclaimer",
+  "Community Policy",
+  "Grievance & Support",
+];
 
 export function Footer() {
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.2,
-            },
-        },
-    }
+  return (
+    <footer className="bg-[#071D3A] px-4 pt-16 text-white sm:px-6 lg:px-8 lg:pt-20">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 gap-14 border-b border-white/10 pb-14 lg:grid-cols-[1.2fr_0.7fr_0.8fr] lg:gap-16">
+          {/* Left */}
+          <div>
+            <div className="mb-6 flex items-center gap-4">
+              <div className="relative h-16 w-16 overflow-hidden rounded-2xl bg-white/5">
+                <Image
+                  src="/assets/kes-logo.jpg"
+                  alt="KES Alumni"
+                  fill
+                  className="object-contain"
+                />
+              </div>
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 10 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.4 },
-        },
-    }
+              <div>
+                <h3 className="text-2xl font-black tracking-tight text-white">
+                  KES Alumni
+                </h3>
 
-    return (
-        <footer className="bg-gray-900 text-white py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto">
-                {/* Main Footer Content */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12 sm:mb-16">
-                    {/* Brand Section */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                    >
-                        <div className="text-2xl sm:text-3xl font-bold text-blue-400 mb-4">
-                            KES.NETWORK
-                        </div>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                            Building a stronger community of alumni making a real-world impact.
-                        </p>
-                        <div className="space-y-3 text-sm text-gray-400">
-                            <div className="flex items-start gap-3">
-                                <HugeiconsIcon icon={Location03Icon} className="w-5 h-5 flex-shrink-0 mt-0.5 text-blue-400" />
-                                <span>Bangalore, Mumbai, Delhi & Other Locations</span>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <HugeiconsIcon icon={Call02Icon} className="w-5 h-5 flex-shrink-0 text-blue-400" />
-                                <a href="tel:+918022006888" className="hover:text-white transition-colors">
-                                    +91-8022006888
-                                </a>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    {/* Footer Links */}
-                    {footerSections.map((section, sectionIndex) => (
-                        <motion.div
-                            key={sectionIndex}
-                            variants={itemVariants}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, amount: 0.3 }}
-                        >
-                            <h4 className="text-lg font-bold text-white mb-4">
-                                {section.title}
-                            </h4>
-                            <ul className="space-y-2">
-                                {section.links.map((link, linkIndex) => (
-                                    <li key={linkIndex}>
-                                        <a
-                                            href={link.href}
-                                            className="text-gray-400 hover:text-blue-400 transition-colors text-sm"
-                                        >
-                                            {link.label}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </motion.div>
-                    ))}
-                </div>
-
-                {/* Divider */}
-                <div className="border-t border-gray-800 my-8 sm:my-12" />
-
-                {/* Bottom Footer */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ duration: 0.6 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    className="flex flex-col sm:flex-row justify-between items-center gap-4 text-gray-400 text-sm"
-                >
-                    <p>
-                        © 2024 KES Alumni Network. All Rights Reserved.
-                    </p>
-                    <div className="flex gap-6">
-                        <a href="#" className="hover:text-blue-400 transition-colors">
-                            Privacy Policy
-                        </a>
-                        <a href="#" className="hover:text-blue-400 transition-colors">
-                            Terms of Service
-                        </a>
-                        <a href="#" className="hover:text-blue-400 transition-colors">
-                            Cookie Settings
-                        </a>
-                    </div>
-                </motion.div>
+                <p className="text-sm font-medium text-white/65">
+                  The Kandivli Education Society
+                </p>
+              </div>
             </div>
-        </footer>
-    )
+
+            <p className="max-w-xl text-base leading-8 text-white/68">
+              Connecting KES alumni worldwide since 1936. Join our community of
+              over 20,000 graduates and stay connected with your alma mater,
+              fellow alumni, and exciting opportunities.
+            </p>
+
+            <p className="mt-6 text-sm leading-7 text-white/45">
+              Established: 1936 | Serving: 22,000+ Students
+            </p>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="mb-6 text-lg font-black text-white">Quick Links</h4>
+
+            <ul className="space-y-4">
+              {quickLinks.map((link) => (
+                <li key={link}>
+                  <a
+                    href="#"
+                    className="text-sm font-medium text-white/62 transition-colors hover:text-white"
+                  >
+                    {link}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="mb-6 text-lg font-black text-white">Contact Us</h4>
+
+            <div className="space-y-5">
+              <div className="flex items-start gap-3">
+                <HugeiconsIcon
+                  icon={Location03Icon}
+                  className="mt-1 h-5 w-5 shrink-0 text-[#8CB8FF]"
+                />
+
+                <p className="text-sm leading-6 text-white/68">
+                  Kandivali, Mumbai
+                  <br />
+                  Maharashtra, India
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <HugeiconsIcon
+                  icon={Mail01Icon}
+                  className="h-5 w-5 shrink-0 text-[#8CB8FF]"
+                />
+
+                <a
+                  href="mailto:info@kesalumni.in"
+                  className="text-sm text-white/68 transition-colors hover:text-white"
+                >
+                  info@kesalumni.in
+                </a>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <HugeiconsIcon
+                  icon={Call02Icon}
+                  className="h-5 w-5 shrink-0 text-[#8CB8FF]"
+                />
+
+                <a
+                  href="tel:+919082687683"
+                  className="text-sm text-white/68 transition-colors hover:text-white"
+                >
+                  +91-9082687683
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-7 flex items-center gap-3">
+              {[Facebook01Icon, Linkedin01Icon, InstagramIcon].map(
+                (Icon, index) => (
+                  <a
+                    key={index}
+                    href="#"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/72 transition-all duration-300 hover:border-white/20 hover:bg-white hover:text-[#071D3A]"
+                  >
+                    <HugeiconsIcon icon={Icon} size={18} />
+                  </a>
+                ),
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom */}
+        <div className="flex flex-col items-center justify-between gap-6 py-8 lg:flex-row">
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+            {policyLinks.map((link) => (
+              <a
+                key={link}
+                href="#"
+                className="text-sm font-medium text-white/50 transition-colors hover:text-white"
+              >
+                {link}
+              </a>
+            ))}
+          </div>
+
+          <p className="text-center text-sm text-white/38 lg:text-right">
+            KES Alumni © 2026 The Kandivli Education Society. All rights
+            reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
 }

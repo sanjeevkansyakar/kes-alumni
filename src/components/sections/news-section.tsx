@@ -1,155 +1,187 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
+import { motion } from "framer-motion";
 
 const newsItems = [
-    {
-        date: '28',
-        month: 'Jan',
-        title: 'KES Alumni Jubilee Meet',
-        description: 'A grand celebration of alumni',
-    },
-    {
-        date: '15',
-        month: 'Mar',
-        title: 'Alumni Mentorship Week - 2025',
-        description: 'Empowering the next generation',
-    },
-    {
-        date: '07',
-        month: 'May',
-        title: 'Launch of the New Alumni Portal',
-        description: 'Bringing connectivity to the next level',
-    },
-    {
-        date: '19',
-        month: 'Jun',
-        title: 'Chapter Meetup - Bangalore',
-        description: 'Local collaboration & connections',
-    },
-]
+  {
+    date: "28",
+    month: "Jan",
+    title: "KES Alumni Jubilee Meet",
+    description: "A grand celebration of alumni",
+  },
+  {
+    date: "15",
+    month: "Mar",
+    title: "Alumni Mentorship Week - 2025",
+    description: "Empowering the next generation",
+  },
+  {
+    date: "07",
+    month: "May",
+    title: "Launch of the New Alumni Portal",
+    description: "Bringing connectivity to the next level",
+  },
+  {
+    date: "19",
+    month: "Jun",
+    title: "Chapter Meetup - Bangalore",
+    description: "Local collaboration & connections",
+  },
+];
+
+const galleryItems = [
+  "/assets/kesgall1.webp",
+  "/assets/kesgall2.webp",
+  "/assets/kesgall3.webp",
+];
 
 export function NewsSection() {
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.2,
-            },
-        },
-    }
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
 
-    const itemVariants = {
-        hidden: { opacity: 0, x: -20 },
-        visible: {
-            opacity: 1,
-            x: 0,
-            transition: { duration: 0.5 },
-        },
-    }
+  const itemVariants = {
+    hidden: { opacity: 0, y: 18 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5 },
+    },
+  };
 
-    return (
-        <section className="pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
-            <div className="max-w-7xl mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-                    {/* News Section */}
-                    <div>
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                            className="mb-8"
-                        >
-                            <div className="flex items-center justify-between mb-8">
-                                <h3 className="text-2xl sm:text-3xl font-bold text-gray-900">
-                                    NEWS & HIGHLIGHTS
-                                </h3>
-                                <a href="#" className="text-blue-600 hover:text-blue-700 text-sm font-semibold">
-                                    View all →
-                                </a>
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            variants={containerVariants}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, amount: 0.2 }}
-                            className="space-y-4 sm:space-y-6"
-                        >
-                            {newsItems.map((item, index) => (
-                                <motion.div key={index} variants={itemVariants}>
-                                    <div className="bg-white rounded-lg p-4 sm:p-6 border border-gray-200 hover:border-blue-300 hover:shadow-md transition-all duration-300 cursor-pointer group">
-                                        <div className="flex gap-4">
-                                            <div className="bg-blue-600 text-white rounded-lg px-2 py-1 sm:px-4 sm:py-2 min-w-fit text-center">
-                                                <div className="text-lg sm:text-xl font-bold">{item.date}</div>
-                                                <div className="text-xs font-semibold">{item.month}</div>
-                                            </div>
-                                            <div className="flex-1">
-                                                <h4 className="font-bold text-gray-900 mb-1 text-sm sm:text-base group-hover:text-blue-600 transition-colors">
-                                                    {item.title}
-                                                </h4>
-                                                <p className="text-xs sm:text-sm text-gray-600">
-                                                    {item.description}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </motion.div>
-                    </div>
-
-                    {/* Featured Gallery */}
-                    <div>
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                            className="mb-8"
-                        >
-                            <div className="flex items-center justify-between mb-8">
-                                <h3 className="text-2xl sm:text-3xl font-bold text-gray-900">
-                                    FEATURED GALLERY
-                                </h3>
-                                <a href="#" className="text-blue-600 hover:text-blue-700 text-sm font-semibold">
-                                    View all gallery →
-                                </a>
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            variants={containerVariants}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, amount: 0.2 }}
-                            className="grid grid-cols-3 gap-3 sm:gap-4"
-                        >
-                            {[1, 2, 3, 4, 5, 6].map((item, index) => (
-                                <motion.div
-                                    key={index}
-                                    variants={itemVariants}
-                                    className="aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-blue-100 to-purple-100 hover:shadow-lg transition-shadow cursor-pointer group relative"
-                                >
-                                    <div className="w-full h-full flex items-center justify-center text-2xl sm:text-4xl font-bold text-gray-400 group-hover:text-gray-500 transition-colors">
-                                        {item === 1 && '📸'}
-                                        {item === 2 && '🎉'}
-                                        {item === 3 && '🎓'}
-                                        {item === 4 && '🤝'}
-                                        {item === 5 && '🌟'}
-                                        {item === 6 && '🚀'}
-                                    </div>
-                                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
-                                </motion.div>
-                            ))}
-                        </motion.div>
-                    </div>
+  return (
+    <section className="bg-[#F8F5EE] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
+          {/* News Section */}
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true, amount: 0.3 }}
+              className="mb-10"
+            >
+              <div className="mb-6 flex items-end justify-between gap-4">
+                <div>
+                  <h3 className="text-4xl font-black tracking-tight text-[#071D3A] sm:text-5xl lg:text-6xl">
+                    NEWS &
+                    <br />
+                    HIGHLIGHTS
+                  </h3>
                 </div>
-            </div>
-        </section>
-    )
+
+                <a
+                  href="#"
+                  className="shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#0B2D5B] transition-all duration-300 hover:border-[#0B2D5B] hover:bg-[#0B2D5B] hover:text-white"
+                >
+                  View all
+                </a>
+              </div>
+            </motion.div>
+
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="space-y-4"
+            >
+              {newsItems.map((item, index) => (
+                <motion.div key={index} variants={itemVariants}>
+                  <div className="group cursor-pointer rounded-3xl border border-white bg-white/[0.88] p-6 shadow-[0_16px_45px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_65px_rgba(11,45,91,0.10)]">
+                    <div className="flex items-start gap-5">
+                      <div className="flex min-w-fit flex-col pt-1">
+                        <span className="text-3xl font-black leading-none tracking-tight text-[#0B2D5B]">
+                          {item.date}
+                        </span>
+
+                        <span className="mt-1 text-[11px] font-black uppercase tracking-[0.22em] text-[#B57A12]">
+                          {item.month}
+                        </span>
+                      </div>
+
+                      <div className="mt-1 h-14 w-px bg-slate-200" />
+
+                      <div className="flex-1">
+                        <h4 className="mb-2 text-lg font-black leading-tight text-[#071D3A] transition-colors group-hover:text-[#0B4EA2]">
+                          {item.title}
+                        </h4>
+
+                        <p className="text-sm leading-7 text-slate-600">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Gallery Section */}
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true, amount: 0.3 }}
+              className="mb-10"
+            >
+              <div className="mb-6 flex items-end justify-between gap-4">
+                <div>
+                  <h3 className="text-4xl font-black tracking-tight text-[#071D3A] sm:text-5xl lg:text-6xl">
+                    FEATURED GALLERY
+                  </h3>
+                </div>
+
+                <a
+                  href="#"
+                  className="shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#0B2D5B] transition-all duration-300 hover:border-[#0B2D5B] hover:bg-[#0B2D5B] hover:text-white"
+                >
+                  View all gallery
+                </a>
+              </div>
+            </motion.div>
+
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="grid grid-cols-2 gap-4"
+            >
+              {galleryItems.map((src, index) => (
+                <motion.div
+                  key={src}
+                  variants={itemVariants}
+                  className={`group relative overflow-hidden rounded-[2rem] bg-slate-200 shadow-[0_18px_55px_rgba(15,23,42,0.08)] ${
+                    index === 0
+                      ? "aspect-[1.02/1.25] sm:row-span-2 sm:aspect-auto"
+                      : "aspect-square"
+                  }`}
+                >
+                  <img
+                    src={src}
+                    alt="Featured Gallery"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+
+                  <div className="absolute inset-0 bg-linear-to-t from-[#071D3A]/[0.35] to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-60" />
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

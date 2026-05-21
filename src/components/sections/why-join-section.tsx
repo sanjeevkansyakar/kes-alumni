@@ -60,18 +60,21 @@ export function WhyJoinSection() {
     }
 
     return (
-        <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
-            <div className="max-w-7xl mx-auto">
+        <section className="bg-white px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+            <div className="mx-auto max-w-7xl">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
                     viewport={{ once: true, amount: 0.3 }}
-                    className="text-center mb-12 sm:mb-16"
+                    className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-[0.75fr_1fr] lg:items-end"
                 >
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-                        Why Join Our Alumni Network?
-                    </h2>
+                    <div>
+                        <h2 className="max-w-2xl text-4xl font-black tracking-tight text-[#071D3A] sm:text-5xl lg:text-6xl">
+                            Why Join Our Alumni Network?
+                        </h2>
+                    </div>
+                    <div className="hidden h-px bg-linear-to-r from-[#0B2D5B]/20 via-[#F8C65A] to-transparent lg:block" />
                 </motion.div>
 
                 <motion.div
@@ -79,18 +82,18 @@ export function WhyJoinSection() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+                    className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
                 >
                     {reasons.map((reason, index) => (
                         <motion.div key={index} variants={itemVariants}>
-                            <Card className="bg-white border border-gray-200 p-6 sm:p-8 rounded-xl h-full hover:shadow-lg transition-all duration-300 group">
-                                <div className="mb-4 p-3 bg-blue-50 rounded-lg w-fit text-blue-600 group-hover:bg-blue-100 transition-colors">
+                            <Card className="group h-full rounded-3xl border border-slate-200/70 bg-linear-to-br from-white to-[#F8FAFC] p-6 shadow-[0_16px_45px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-[0_26px_65px_rgba(11,45,91,0.13)] sm:p-8">
+                                <div className="mb-6 flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-[#EEF5FF] text-[#0B4EA2] ring-1 ring-blue-100 transition-colors group-hover:bg-[#0B2D5B] group-hover:text-white">
                                     {reason.icon}
                                 </div>
-                                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">
+                                <h3 className="mb-3 text-xl font-black text-[#071D3A]">
                                     {reason.title}
                                 </h3>
-                                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                                <p className="text-sm leading-6 text-slate-600 sm:text-base">
                                     {reason.description}
                                 </p>
                             </Card>

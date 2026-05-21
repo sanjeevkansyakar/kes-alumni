@@ -1,165 +1,152 @@
-'use client'
+"use client";
 
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { motion } from 'framer-motion'
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
-    Mail01Icon,
-    Facebook01Icon,
-    Linkedin01Icon,
-    NewTwitterIcon,
-    InstagramIcon,
-    YoutubeIcon,
-} from '@hugeicons/core-free-icons'
-import { HugeiconsIcon } from '@hugeicons/react'
+  Mail01Icon,
+  Facebook01Icon,
+  Linkedin01Icon,
+  NewTwitterIcon,
+  InstagramIcon,
+  YoutubeIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 
 export function StayConnectedSection() {
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.2,
-            },
-        },
-    }
+  const socialLinks = [
+    {
+      icon: <HugeiconsIcon icon={Facebook01Icon} size={18} />,
+      href: "#",
+      label: "Facebook",
+    },
+    {
+      icon: <HugeiconsIcon icon={Linkedin01Icon} size={18} />,
+      href: "#",
+      label: "LinkedIn",
+    },
+    {
+      icon: <HugeiconsIcon icon={NewTwitterIcon} size={18} />,
+      href: "#",
+      label: "Twitter",
+    },
+    {
+      icon: <HugeiconsIcon icon={InstagramIcon} size={18} />,
+      href: "#",
+      label: "Instagram",
+    },
+    {
+      icon: <HugeiconsIcon icon={YoutubeIcon} size={18} />,
+      href: "#",
+      label: "YouTube",
+    },
+  ];
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.5 },
-        },
-    }
+  return (
+    <section className="bg-[#F7FAFD] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="overflow-hidden rounded-[2.5rem] border border-slate-200 bg-white shadow-[0_20px_70px_rgba(15,23,42,0.06)]">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr]">
+            {/* Left */}
+            <div className="p-8 sm:p-10 lg:p-14">
+              <p className="mb-4 text-xs font-black uppercase tracking-[0.24em] text-[#B57A12]">
+                Stay Connected
+              </p>
 
-    const socialLinks = [
-        {
-            icon: <HugeiconsIcon icon={Facebook01Icon} size={20} />,
-            href: '#',
-            label: 'Facebook',
-        },
-        {
-            icon: <HugeiconsIcon icon={Linkedin01Icon} size={20} />,
-            href: '#',
-            label: 'LinkedIn',
-        },
-        {
-            icon: <HugeiconsIcon icon={NewTwitterIcon} size={20} />,
-            href: '#',
-            label: 'Twitter',
-        },
-        {
-            icon: <HugeiconsIcon icon={InstagramIcon} size={20} />,
-            href: '#',
-            label: 'Instagram',
-        },
-        {
-            icon: <HugeiconsIcon icon={YoutubeIcon} size={20} />,
-            href: '#',
-            label: 'YouTube',
-        },
-    ]
+              <h2 className="max-w-xl text-4xl font-black leading-[0.95] tracking-tight text-[#071D3A] sm:text-5xl lg:text-6xl">
+                Join the KES Alumni Network
+              </h2>
 
-    return (
-        <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-white">
-            <div className="max-w-6xl mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-                    {/* Left Content */}
-                    <motion.div
-                        variants={containerVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.3 }}
-                        className="space-y-6 sm:space-y-8"
-                    >
-                        <motion.div variants={itemVariants}>
-                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-                                STAY CONNECTED
-                            </h2>
-                            <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-                                Subscribe to get updates on events, news & announcements from KES.
-                            </p>
-                        </motion.div>
+              <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
+                Get updates on alumni events, community stories, mentorship
+                programs and institutional highlights.
+              </p>
 
-                        <motion.div variants={itemVariants} className="space-y-3">
-                            <div className="flex gap-2 sm:gap-3">
-                                <div className="relative flex-1">
-                                    <HugeiconsIcon icon={Mail01Icon} className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                                    <Input
-                                        type="email"
-                                        placeholder="Enter your email"
-                                        className="pl-12 pr-4 py-3 sm:py-4 h-11 sm:h-12 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                                    />
-                                </div>
-                                <Button className="bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-8 py-3 h-11 sm:h-12 rounded-lg font-semibold">
-                                    Subscribe
-                                </Button>
-                            </div>
-                            <p className="text-xs sm:text-sm text-gray-500">
-                                We&apos;ll never share your email address.
-                            </p>
-                        </motion.div>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                <div className="relative flex-1">
+                  <HugeiconsIcon
+                    icon={Mail01Icon}
+                    className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+                  />
 
-                        <motion.div variants={itemVariants}>
-                            <p className="text-sm font-semibold text-gray-700 mb-4">FOLLOW US</p>
-                            <div className="flex gap-4">
-                                {socialLinks.map((social, index) => (
-                                    <motion.a
-                                        key={index}
-                                        href={social.href}
-                                        whileHover={{ scale: 1.1 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-colors"
-                                        aria-label={social.label}
-                                    >
-                                        {social.icon}
-                                    </motion.a>
-                                ))}
-                            </div>
-                        </motion.div>
-                    </motion.div>
-
-                    {/* Right Content */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                        className="relative"
-                    >
-                        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 sm:p-12 relative overflow-hidden">
-                            {/* Background decoration */}
-                            <div className="absolute top-0 right-0 w-40 h-40 bg-blue-200 rounded-full opacity-30 -mr-20 -mt-20" />
-                            <div className="absolute bottom-0 left-0 w-32 h-32 bg-blue-300 rounded-full opacity-20 -ml-16 -mb-16" />
-
-                            <div className="relative z-10">
-                                <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
-                                    Be Part of Something Bigger
-                                </h3>
-                                <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-6">
-                                    Join thousands of alumni who are making a real-world impact. Together, we&apos;re stronger.
-                                </p>
-                                <div className="space-y-3">
-                                    <div className="flex items-start gap-3">
-                                        <div className="mt-1 text-blue-600">✓</div>
-                                        <span className="text-sm sm:text-base text-gray-700">Exclusive access to mentorship programs</span>
-                                    </div>
-                                    <div className="flex items-start gap-3">
-                                        <div className="mt-1 text-blue-600">✓</div>
-                                        <span className="text-sm sm:text-base text-gray-700">Career development opportunities</span>
-                                    </div>
-                                    <div className="flex items-start gap-3">
-                                        <div className="mt-1 text-blue-600">✓</div>
-                                        <span className="text-sm sm:text-base text-gray-700">Connect with 25K+ active members</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </motion.div>
+                  <Input
+                    type="email"
+                    placeholder="Enter your email"
+                    className="h-14 rounded-2xl border-slate-200 bg-[#F8FAFC] pl-12 text-[#071D3A] shadow-none focus-visible:ring-2 focus-visible:ring-[#0B2D5B]/10"
+                  />
                 </div>
+
+                <Button className="h-14 rounded-2xl bg-[#0B2D5B] px-8 text-sm font-black text-white hover:bg-[#0B4EA2]">
+                  Subscribe
+                </Button>
+              </div>
+
+              <div className="mt-10 flex items-center gap-3">
+                {socialLinks.map((social, index) => (
+                  <a
+                    key={index}
+                    href={social.href}
+                    aria-label={social.label}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition-all duration-300 hover:border-[#0B2D5B] hover:bg-[#0B2D5B] hover:text-white"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
             </div>
-        </section>
-    )
+
+            {/* Right */}
+            <div className="relative overflow-hidden border-t border-slate-100 bg-[#F8F5EE] p-8 sm:p-10 lg:border-l lg:border-t-0 lg:p-14">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(11,45,91,0.05),transparent_26%),radial-gradient(circle_at_bottom_left,rgba(248,198,90,0.12),transparent_24%)]" />
+
+              <div className="relative z-10 flex h-full flex-col justify-between">
+                <div>
+                  <div className="mb-6 inline-flex rounded-full border border-[#E8DCC2] bg-white/80 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-[#B57A12] backdrop-blur">
+                    Alumni Community
+                  </div>
+
+                  <h3 className="max-w-md text-3xl font-black leading-tight text-[#071D3A] sm:text-4xl">
+                    A network built on shared legacy and meaningful connections.
+                  </h3>
+
+                  <p className="mt-5 max-w-md text-base leading-8 text-slate-600">
+                    Stay connected with alumni stories, events, mentorship
+                    opportunities and updates from the KES community.
+                  </p>
+                </div>
+
+                <div className="mt-12 grid grid-cols-2 gap-8">
+                  <div>
+                    <div className="text-5xl font-black tracking-tight text-[#071D3A]">
+                      220K+
+                    </div>
+
+                    <p className="mt-2 text-sm leading-6 text-slate-500">
+                      Alumni across industries and communities worldwide.
+                    </p>
+                  </div>
+
+                  <div>
+                    <div className="text-5xl font-black tracking-tight text-[#071D3A]">
+                      90+
+                    </div>
+
+                    <p className="mt-2 text-sm leading-6 text-slate-500">
+                      Years of academic excellence and institutional legacy.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-12 border-t border-slate-200 pt-6">
+                  <p className="max-w-md text-sm leading-7 text-slate-500">
+                    Connect, collaborate and contribute to a growing alumni
+                    ecosystem shaping future generations together.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
